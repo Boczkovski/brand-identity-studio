@@ -1,5 +1,6 @@
-// Meta Pixel for the PODER landing page. One pixel, three events:
-// PageView (site visit), Lead (registration saved), Contact (WhatsApp group click).
+// Meta Pixel for the PODER sales page. Browser events only: PageView, ViewContent,
+// VideoPlay/VideoProgress and CheckoutClick (custom). InitiateCheckout and Purchase
+// belong to the Hotmart integration and are never fired from this page.
 export const META_PIXEL_ID = "1679884870159342";
 
 type Fbq = ((...args: unknown[]) => void) & {
@@ -70,7 +71,11 @@ export async function initPixel() {
   window.fbq("track", "PageView");
 }
 
-export async function trackPixel(event: "Lead" | "Contact") {
+type StandardEvent = "ViewContent";
+type CustomEvent = "VideoPlay" | "VideoProgress" | "CheckoutClick";
+
+export async function trackPixel(event: StandardEvent | CustomEvent, params: Record<string, string | number> = {}) {
   if (!initialized || !(await allowed())) return;
-  window.fbq?.("track", event, {}, { eventID: crypto.randomUUID() });
+  const method = event === "ViewContent" ? "track" : "trackCustom";
+  window.fbq?.(method, event, params, { eventID: crypto.randomUUID() });
 }

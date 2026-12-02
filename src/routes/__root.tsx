@@ -79,11 +79,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PODER" },
-      { name: "description", content: "Imersões gratuitas de inteligência artificial para advogados." },
+      { title: "Método PODER | IA para Profissionais do Direito" },
+      { name: "description", content: "Curso de inteligência artificial para profissionais do Direito com o Método PODER." },
       { name: "author", content: "PODER" },
       { property: "og:title", content: "PODER" },
-      { property: "og:description", content: "Imersões gratuitas de inteligência artificial para advogados." },
+      { property: "og:description", content: "Curso de inteligência artificial para profissionais do Direito com o Método PODER." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
