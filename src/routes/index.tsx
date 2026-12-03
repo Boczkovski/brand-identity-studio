@@ -3,6 +3,7 @@ import { ChevronDown, MoveRight, Play } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { checkoutUrl, HOTMART_CHECKOUT_URL } from "@/lib/checkout";
 import { trackPixel } from "@/lib/meta-pixel";
+import { cn } from "@/lib/utils";
 
 const logo = "/assets/poder-logo-neon.png";
 const poster = "/assets/capa-imersoes.jpg";
@@ -68,7 +69,7 @@ function BuyButton({ place, className = "", children = CTA }: { place: string; c
   useEffect(() => setHref(checkoutUrl(window.location.search)), []);
   return (
     <a href={href} onClick={() => void trackPixel("CheckoutClick", { placement: place, value: 97, currency: "BRL" })}
-      className={`inline-flex min-h-14 items-center justify-center gap-3 bg-neon px-7 text-center text-base font-bold uppercase text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offwhite motion-reduce:transition-none ${className}`}>
+      className={cn("inline-flex min-h-14 items-center justify-center gap-3 bg-neon px-7 text-center text-base font-bold uppercase text-ink transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-offwhite motion-reduce:transition-none", className)}>
       {children} <MoveRight aria-hidden="true" className="size-5 shrink-0" />
     </a>
   );
@@ -134,7 +135,7 @@ function Index() {
         <Wrap className="relative grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-20">
           <div>
             <Eyebrow>Curso de inteligência artificial para profissionais do Direito</Eyebrow>
-            <h1 className="mt-5 text-[2.1rem] font-black leading-[1.03] sm:text-5xl xl:text-6xl">Aprenda a usar <span className="text-neon">inteligência artificial</span> na advocacia e <span className="text-neon">recupere tempo</span> na sua rotina jurídica.</h1>
+            <h1 className="mt-5 text-[2.1rem] font-black leading-[1.03] sm:text-5xl xl:text-[3.5rem]">Aprenda a usar <span className="text-neon">inteligência artificial</span> na advocacia e <span className="text-neon">recupere tempo</span> na sua rotina jurídica.</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-offwhite/75">Conheça o Método PODER, desenvolvido para ajudar profissionais do Direito a otimizar tarefas jurídicas, organizar processos de trabalho e utilizar a inteligência artificial com mais estratégia e responsabilidade.</p>
             <p className="mt-4 max-w-xl border-l-2 border-neon pl-4 leading-7 text-offwhite/85">Conheça a metodologia que, segundo Matheus Ravelly, permitiu recuperar até 4 horas de trabalho por dia em sua própria rotina.</p>
             <p className="mt-2 pl-4 text-xs text-offwhite/50">A economia de tempo varia conforme a rotina profissional e a aplicação do método.</p>
