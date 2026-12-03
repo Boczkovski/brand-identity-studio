@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 const logo = "/assets/poder-logo-neon.png";
 const poster = "/assets/capa-imersoes.jpg";
 const video = "/assets/poder-imersoes.mp4";
-const photo = "/assets/matheus-ravelly.webp";
+const photo = "/assets/matheus-ravelly-terno.webp";
 const CTA = "Quero meu acesso por R$ 97";
 
 const METHOD = [
@@ -35,6 +35,30 @@ const LEARN = [
   ["Método PODER completo", "Aprenda a estruturar comandos utilizando os cinco fundamentos da metodologia."],
   ["Acesso vitalício", "Aprenda no seu ritmo e revise os conteúdos sempre que precisar, conforme as condições da oferta."],
 ];
+
+const TESTIMONIALS = [
+  { id: "deilma", name: "Dra. Deilma Souza", role: "Advogada", img: "/assets/depoimento-deilma.webp", w: 1774, h: 887,
+    quote: "Hj eu atuo com o Claude todo dia e tô vivendo de uma advocacia que eu nem imaginei que existia",
+    paras: [
+      ["Eu vim do setor privado e de concurso, peguei a advocacia já na era digital. Trabalhando quase 20 horas por dia, e com IA eu era leiga, mais não era leiga pouco não"],
+      [["Pra redigir um contrato eu passava 2 horas."], " Essa semana não, pq o Claude tá fazendo isso pra mim. Glória a Deus"],
+      ["E o melhor foi ", ["a paciência e a sensibilidade de vcs pra ensinar quem tava começando do zero"]],
+      ["Hj eu atuo com o Claude todo dia e ", ["tô vivendo de uma advocacia que eu nem imaginei que existia"]],
+      ["Sabe aquele ditado, o cavalo selado passou e vc montou? Pronto. Foi isso"],
+      ["Vcs são feras, meus referenciais!"],
+    ] },
+  { id: "carlos", name: "Dr. Carlos Alexandre", role: "Advogado", img: "/assets/depoimento-carlos.webp", w: 1672, h: 941,
+    quote: "Comparando o que eu sabia antes com o que sei hoje, minha advocacia avançou muito.",
+    paras: [
+      ["Vou te falar com toda sinceridade"],
+      ["Antes do curso eu não usava IA. Tinha receio mesmo, não sabia por onde começar e tinha medo de comprar gato por lebre"],
+      [["Depois que aprendi o método de vocês a coisa mudou"]],
+      ["Hj uso no meu dia a dia no escritório, mais ", ["sempre revisando tudo de cabo a rabo"]],
+      ["Porque como você e Allan falaram, se coloca coisa boa sai ouro. Se coloca porcaria só sai porcaria"],
+      ["Comparando o que eu sabia antes com o que sei hoje, ", ["minha advocacia avançou muito"]],
+      ["Sou um eterno aluno e esse aprendizado eu devo a vocês"],
+    ] },
+] as const;
 
 const FAQ = [
   ["O que é o Método PODER?", "É uma metodologia de estruturação de comandos para inteligência artificial baseada em Persona, Objetivos, Detalhes, Estrutura e Regras, aplicada à prática jurídica."],
@@ -132,14 +156,16 @@ function Index() {
       {/* Primeira dobra */}
       <section className="relative border-b border-offwhite/15">
         <img src="/assets/simbolo-estrutura.png" alt="" aria-hidden="true" className="pointer-events-none absolute -right-24 top-10 hidden w-[420px] opacity-[0.06] lg:block" />
-        <Wrap className="relative grid gap-10 py-10 md:py-16 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:py-20">
-          <div>
+        <Wrap className="relative grid gap-10 py-10 md:py-16 lg:gap-14 lg:py-20">
+          <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr] lg:items-end lg:gap-16">
+            <div>
             <Eyebrow>Curso de inteligência artificial para profissionais do Direito</Eyebrow>
             <h1 className="mt-5 text-[2.1rem] font-black leading-[1.03] sm:text-5xl xl:text-[3.5rem]">Aprenda a usar <span className="text-neon">inteligência artificial</span> na advocacia e <span className="text-neon">recupere tempo</span> na sua rotina jurídica.</h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-offwhite/75">Conheça o Método PODER, desenvolvido para ajudar profissionais do Direito a otimizar tarefas jurídicas, organizar processos de trabalho e utilizar a inteligência artificial com mais estratégia e responsabilidade.</p>
             <p className="mt-4 max-w-xl border-l-2 border-neon pl-4 leading-7 text-offwhite/85">Conheça a metodologia que, segundo Matheus Ravelly, permitiu recuperar até 4 horas de trabalho por dia em sua própria rotina.</p>
             <p className="mt-2 pl-4 text-xs text-offwhite/50">A economia de tempo varia conforme a rotina profissional e a aplicação do método.</p>
-            <div ref={heroCta} className="mt-8 border-t border-offwhite/15 pt-6">
+            </div>
+            <div ref={heroCta} className="border-t border-offwhite/15 pt-6">
               <Price />
               <BuyButton place="hero" className="mt-6 w-full sm:w-auto" />
               <Conditions />
@@ -147,7 +173,7 @@ function Index() {
           </div>
           <div>
             <VideoPlayer />
-            <BuyButton place="after_video" className="mt-5 w-full lg:hidden" />
+            <BuyButton place="after_video" className="mt-5 w-full sm:w-auto" />
           </div>
         </Wrap>
       </section>
@@ -265,7 +291,7 @@ function Index() {
       <section className="border-b border-offwhite/15 py-16 md:py-24">
         <Wrap className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-20">
           <div className="relative border-l-4 border-neon">
-            <img src={photo} alt="Matheus Ravelly, advogado e criador do Método PODER" width={810} height={1080} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+            <img src={photo} alt="Matheus Ravelly, advogado e criador do Método PODER" width={810} height={1140} loading="lazy" className="aspect-[810/1140] w-full object-cover object-top" />
           </div>
           <div>
             <Eyebrow>Seu professor</Eyebrow>
@@ -280,6 +306,41 @@ function Index() {
             </div>
           </div>
         </Wrap>
+      </section>
+
+
+      {/* Depoimentos */}
+      <section id="depoimentos" className="border-b border-offwhite/15 py-16 md:py-24">
+        <div className="mx-auto max-w-[1100px] px-5 md:px-8">
+          <div className="max-w-3xl">
+            <Eyebrow>Depoimentos</Eyebrow>
+            <h2 className="mt-4 text-4xl font-extrabold leading-tight md:text-5xl">Quem já aplica a <span className="text-neon">inteligência artificial na advocacia</span> tem muito a dizer.</h2>
+            <p className="mt-6 text-lg leading-8 text-offwhite/70">Conheça a experiência de profissionais do Direito que aprenderam a utilizar a inteligência artificial com método e passaram a incorporá-la à sua rotina jurídica.</p>
+          </div>
+          <div className="mt-14 grid gap-14 md:gap-20">
+            {TESTIMONIALS.map((t) => (
+              <figure key={t.id} className="border border-offwhite/15">
+                <img src={t.img} alt={`${t.name}: “${t.quote}”`} width={t.w} height={t.h} loading="lazy" decoding="async" className="block h-auto w-full" style={{ aspectRatio: `${t.w} / ${t.h}` }} />
+                <div className="border-t border-offwhite/15 p-6 md:p-10">
+                  <span className="block text-6xl font-black leading-none text-neon" aria-hidden="true">“</span>
+                  <blockquote className="mt-2 space-y-4 text-base leading-[1.75] text-offwhite/80 md:text-lg">
+                    {t.paras.map((p, i) => (
+                      <p key={i}>{p.map((part, j) => typeof part === "string" ? part : <strong key={j} className="font-bold text-neon">{part[0]}</strong>)}</p>
+                    ))}
+                  </blockquote>
+                  <figcaption className="mt-8 border-t border-offwhite/15 pt-5"><p className="text-xl font-black">{t.name}</p><p className="text-sm font-bold uppercase tracking-[0.2em] text-offwhite/55">{t.role}</p></figcaption>
+                </div>
+              </figure>
+            ))}
+          </div>
+          <div className="mt-16 flex flex-col items-start justify-between gap-8 border-t border-offwhite/20 pt-10 lg:flex-row lg:items-center">
+            <div className="max-w-2xl">
+              <h3 className="text-3xl font-extrabold leading-tight md:text-4xl">Dê o próximo passo na sua advocacia.</h3>
+              <p className="mt-4 text-lg leading-8 text-offwhite/70">Aprenda a utilizar a inteligência artificial com método, estratégia e responsabilidade na sua rotina profissional.</p>
+            </div>
+            <BuyButton place="testimonials" className="w-full sm:w-auto">Quero participar da imersão</BuyButton>
+          </div>
+        </div>
       </section>
 
       {/* Tempo */}
